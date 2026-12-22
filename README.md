@@ -19,6 +19,13 @@ Python standard library only. Runs offline with simulated time (instant and repe
 
 ![HTML timeline of the naive agent run](docs/timeline-naive.jpg)
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="Every model call and tool call in an agent run becomes an OpenTelemetry span. Rules find waste in the trace, a timeline shows it, and the fix is proven by comparing two traces.">
+</picture>
+
 ---
 
 ## Quick start
@@ -70,6 +77,13 @@ Findings:
 ```
 
 ### The tuned agent, and the proof
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/results-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/results-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
+  <img src="docs/results-light.svg" width="100%" alt="Wall time falls from 11.62 to 6.91 seconds, input tokens from 12,925 to 2,688 and model calls from 7 to 4.">
+</picture>
 
 The tuned agent applies each finding: it asks for the order, policy and tracking **in one turn** (run in
 parallel), asks the carrier for a **summary** instead of 48 scan events, doesn't re-read the policy, and uses
