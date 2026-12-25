@@ -103,9 +103,12 @@ class LiveShapeTest(unittest.TestCase):
     def test_real_usage_is_recorded(self):
         try:
             import anthropic
-            import httpx
         except ImportError:
             self.skipTest("anthropic not installed")
+        try:
+            import httpx2 as httpx     # anthropic 1.0 and later
+        except ImportError:
+            import httpx               # anthropic 0.x, the last to support Python 3.9
         replies = [
             {"stop_reason": "tool_use", "usage": {"input_tokens": 900, "output_tokens": 60}, "content": [
                 {"type": "tool_use", "id": "toolu_1", "name": "lookup_order", "input": {"order_id": "A1042"}},
